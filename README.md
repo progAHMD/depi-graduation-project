@@ -6,6 +6,16 @@ An AI-powered manufacturing quality inspection prototype combining **Computer Vi
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?logo=tensorflow&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-Generative%20AI-4285F4) ![LangChain](https://img.shields.io/badge/LangChain-LLM%20Integration-1C3C3C) ![Status](https://img.shields.io/badge/Status-Research%20Prototype-047954)
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://depi-graduation-project-7.streamlit.app/)
+
+## Live Application
+
+Try our AI-powered visual quality inspection system.
+Upload a product image, receive an automated inspection
+result, and generate a detailed visual review using Gemini AI.
+
+[Launch the Application](https://depi-graduation-project-7.streamlit.app/)
+
 ## Business problem
 
 Manual visual inspection can be repetitive and inconsistent. Missed defects can lead to rework, scrap or customer returns, while false alarms can reject usable products. Our prototype explores automated image-based screening to support, not replace, human quality-control decisions.
