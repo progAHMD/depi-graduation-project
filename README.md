@@ -153,13 +153,6 @@ results/                  # Saved classification metrics
 
 Open `notebooks/depi-grad.ipynb` in Kaggle. Attach/access `ipythonx/mvtec-ad`, enable GPU acceleration, and run the cells in order. Initial download of ImageNet weights may require internet access. The final cell exports the selected model. For a local notebook environment, additional libraries are listed in `requirements-notebook.txt`; Kaggle-specific paths would need adjusting.
 
-## Roadmap
-
-- Improve defect recall and evaluate on independent production-line images.
-- Add error analysis and compare model architectures.
-- Investigate pixel-level defect localization and real-time camera integration.
-- Validate an industrial pilot with appropriately licensed data.
-
 ## Team
 
 - Ahmed Abdelbaset Abdallah
