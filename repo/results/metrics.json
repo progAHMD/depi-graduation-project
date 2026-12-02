@@ -1,0 +1,49 @@
+{
+  "source": "notebooks/depi-grad.ipynb saved outputs, original training run",
+  "task": "supervised binary image classification",
+  "threshold": 0.5,
+  "selected_model": "fine-tuned VGG16",
+  "dataset": {
+    "images": 2489,
+    "good": 1930,
+    "defective": 559,
+    "train": 1742,
+    "validation": 373,
+    "test": 374
+  },
+  "validation_average_precision": {
+    "feature_extraction": 0.7825452081771981,
+    "fine_tuning": 0.7874984908568105
+  },
+  "test_report_rounded": {
+    "accuracy": 0.893,
+    "good": {
+      "precision": 0.909,
+      "recall": 0.959,
+      "f1": 0.933,
+      "support": 292
+    },
+    "defective": {
+      "precision": 0.818,
+      "recall": 0.659,
+      "f1": 0.73,
+      "support": 82
+    }
+  },
+  "confusion_matrix_reconstructed_from_report": {
+    "labels": [
+      "Good",
+      "Defective"
+    ],
+    "rows_actual_columns_predicted": [
+      [
+        280,
+        12
+      ],
+      [
+        28,
+        54
+      ]
+    ]
+  }
+}
