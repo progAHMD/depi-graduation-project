@@ -4,6 +4,8 @@ import streamlit as st
 import tensorflow as tf
 from tensorflow.keras.applications.vgg16 import preprocess_input
 
+from gemini_visual_review import show_gemini_review
+
 
 MODEL_PATH = Path(__file__).parent / "inspection_model.keras"
 IMG_SIZE = (224, 224)
@@ -37,6 +39,11 @@ def predict_image(model, image_bytes):
         raise ValueError("Unexpected model output. A binary sigmoid model is required.")
     label = "Defective" if score >= THRESHOLD else "Good"
     return label, score
+
+
+@st.fragment
+def show_visual_review(uploaded_file):
+    show_gemini_review(uploaded_file)
 
 
 st.title("Automated Visual Quality Inspection")
@@ -76,6 +83,7 @@ if uploaded_file is not None:
         st.subheader("Uploaded image")
         st.image(image_bytes, width=450)
         st.caption(uploaded_file.name)
+        show_visual_review(uploaded_file)
 
     with right:
         st.subheader("Inspection result")

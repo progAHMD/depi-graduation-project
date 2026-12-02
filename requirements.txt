@@ -1,2 +1,8 @@
-streamlit>=1.40,<2
-tensorflow>=2.16,<3
+streamlit
+tensorflow
+numpy
+pillow
+google-genai
+langchain-core
+langchain-google-genai
+python-dotenv

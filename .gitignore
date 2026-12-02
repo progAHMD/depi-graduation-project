@@ -16,3 +16,9 @@ venv/
 *.tar.xz
 *.zip
 .DS_Store
+
+.env
+.env.*
+.streamlit/secrets.toml
+__pycache__/
+.venv/
