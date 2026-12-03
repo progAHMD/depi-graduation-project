@@ -91,17 +91,22 @@ Source: MVTec AD, visualizations from the project's notebook. Dataset imagery is
 
 ## Results
 
-Saved outputs from the final classification notebook, evaluated on 374 held-out images at threshold 0.5:
-
 | Metric | Score |
 |---|---:|
-| Test accuracy | **89.3%** |
-| Defect precision | 81.8% |
-| Defect recall | 65.9% |
-| Defect F1-score | 73.0% |
-| Fine-tuned validation average precision | 78.75% |
+| Test accuracy | **90.9%** |
+| Defect precision | 82.4% |
+| Defect recall | 74.4% |
+| Defect F1-score | 78.2% |
+| Fine-tuned validation average precision | 81.11% |
 
-The classification report implies 54 detected defects, 28 missed defects, 280 correctly accepted good images and 12 false alarms. The prototype is not production-ready; defect recall requires further improvement. See [saved metrics](results/metrics.json) and the [training notebook](notebooks/depi-grad.ipynb) for the original outputs. Results have not been independently reproduced.
+The classification report implies 61 detected defects,
+21 missed defects, 279 correctly accepted good images
+and 13 false alarms. The prototype is not production-ready;
+defect recall requires further improvement.
+
+See [saved metrics](results/metrics.json) and the
+[training notebook](notebooks/depi-grad.ipynb)
+for the original outputs.
 
 ## Run the application locally
 
