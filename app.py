@@ -183,17 +183,21 @@ if uploaded_file is not None:
             st.write(f"Good score: {1 - score:.2%}")
             st.write(f"Defective score: {score:.2%}")
 
-            st.subheader("Grad-CAM")
-            try:
-                with st.spinner("Generating Grad-CAM..."):
-                    overlay = make_gradcam_overlay(original_image, image_batch)
-                if overlay is None:
-                    st.info("No positively contributing regions were found for this image.")
-                else:
-                    st.image(overlay, width=450)
-                    st.caption("Brighter regions contributed more to the defect score in this image. Locations are approximate.")
-            except Exception as error:
-                st.warning(f"Grad-CAM could not be generated. {error}")
+            if label == "Defective":
+                st.subheader("Possible defect area")
+                try:
+                    with st.spinner("Generating Grad-CAM..."):
+                        overlay = make_gradcam_overlay(original_image, image_batch)
+                    if overlay is None:
+                        st.info("Grad-CAM could not highlight a region for this image.")
+                    else:
+                        st.image(overlay, width=450)
+                        st.caption(
+                            "Grad-CAM highlights areas that contributed to the defect prediction. "
+                            "The location is approximate."
+                        )
+                except Exception as error:
+                    st.warning(f"Grad-CAM could not be generated. {error}")
 else:
     st.info("Upload an image to begin inspection.")
 
