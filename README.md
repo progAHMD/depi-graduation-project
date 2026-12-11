@@ -6,15 +6,7 @@ An AI-powered manufacturing quality inspection prototype combining **Computer Vi
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?logo=tensorflow&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-Generative%20AI-4285F4) ![LangChain](https://img.shields.io/badge/LangChain-LLM%20Integration-1C3C3C) ![Status](https://img.shields.io/badge/Status-Research%20Prototype-047954)
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://depi-graduation-project-7.streamlit.app/)
-
-## Live Application
-
-Try our AI-powered visual quality inspection system.
-Upload a product image, receive an automated inspection
-result, and generate a detailed visual review using Gemini AI.
-
-[Launch the Application](https://depi-graduation-project-7.streamlit.app/)
+**[Live Streamlit demo](https://depi-graduation-project-7.streamlit.app/)** · [Training notebook](notebooks/depi-grad.ipynb) · [Evaluation metrics](results/metrics.json)
 
 ## Business problem
 
@@ -59,7 +51,8 @@ flowchart LR
 - The proposed business value is more consistent screening and faster documentation for quality teams; savings and production throughput have not been measured.
 - Binary classification with ImageNet-pretrained VGG16.
 - Two training stages: frozen backbone, then block 5 fine-tuning.
-- Balanced class weights during fine-tuning; best checkpoint monitored using validation PR-AUC.
+- Balanced class weights during fine-tuning, with an additional 1.4× multiplier for defective samples; best checkpoint monitored using validation PR-AUC.
+- Grad-CAM in the notebook provides a post-training explanation of defect predictions using `block5_conv3`. It is not segmentation or verified defect localization.
 - Final model selected using validation average precision; fixed decision threshold of 0.5.
 
 ## Dataset
@@ -89,7 +82,37 @@ The project pools the original training and testing folders, then creates a cust
 Source: MVTec AD, visualizations from the project's notebook. Dataset imagery is subject to the [CC BY-NC-SA 4.0 license](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 </details>
 
+## Methodology
+
+- Seed 42; duplicate image paths removed; stratification by product category and binary label.
+- RGB images resized to 224 × 224, batch size 32, VGG16 `preprocess_input` (RGB to BGR and ImageNet channel mean subtraction). The rescaled BGR image below is for visualization only.
+- ImageNet VGG16 with `include_top=False`, Flatten (25,088 features), Dropout (0.3), Dense (1, sigmoid), L2 regularization (1e-4). Total parameters: 14,739,777.
+- Adam optimizer and binary cross-entropy. EarlyStopping (patience 5, restore best weights) and ModelCheckpoint monitor validation PR-AUC.
+
+| Stage | Trainable parameters | Learning rate | Completed epochs | Validation AP |
+|---|---:|---:|---:|---:|
+| Frozen feature extraction | 25,089 | 1e-4 | 15 | 78.39% |
+| Weighted Block 5 fine-tuning | 7,104,513 | 5e-6 | 7 | 81.11% |
+
+The second stage opens `block5_conv1`, `block5_conv2` and `block5_conv3`. Class weights are approximately 0.6452 (good) and 3.1107 (defective). The fine-tuned checkpoint was selected by scikit-learn validation average precision, which differs from Keras PR-AUC. Best monitored fine-tuning epoch: 2 (validation PR-AUC 0.7890). Later epochs show overfitting; the selected checkpoint is not the final epoch.
+
+![Category distribution](assets/category_distribution.png)
+
+![Preprocessing](assets/preprocessing_steps.png)
+
+<details><summary>Training curves</summary>
+
+![Accuracy](assets/learning_curve_accuracy.png)
+
+![Loss](assets/learning_curve_loss.png)
+
+![PR-AUC](assets/learning_curve_pr_auc.png)
+
+</details>
+
 ## Results
+
+Saved notebook outputs on 374 held-out images at threshold 0.5 (defective = positive class).
 
 | Metric | Score |
 |---|---:|
@@ -97,16 +120,38 @@ Source: MVTec AD, visualizations from the project's notebook. Dataset imagery is
 | Defect precision | 82.4% |
 | Defect recall | 74.4% |
 | Defect F1-score | 78.2% |
-| Fine-tuned validation average precision | 81.11% |
+| Selected model validation AP | 81.11% |
 
-The classification report implies 61 detected defects,
-21 missed defects, 279 correctly accepted good images
-and 13 false alarms. The prototype is not production-ready;
-defect recall requires further improvement.
+| Actual / Predicted | Good | Defective |
+|---|---:|---:|
+| Good | 279 | 13 |
+| Defective | 21 | 61 |
 
-See [saved metrics](results/metrics.json) and the
-[training notebook](notebooks/depi-grad.ipynb)
-for the original outputs.
+340 of 374 images were correctly classified; 61 of 82 defective images were detected. 21 defects were missed and 13 good images were flagged incorrectly.
+
+### Per-category evaluation
+
+| Category | Test images | Defective images | Accuracy | Defect recall |
+|---|---:|---:|---:|---:|
+| bottle | 44 | 9 | 93.2% | 100.0% |
+| cable | 56 | 13 | 89.3% | 53.8% |
+| leather | 55 | 13 | 96.4% | 84.6% |
+| metal_nut | 51 | 14 | 84.3% | 50.0% |
+| screw | 72 | 18 | 87.5% | 77.8% |
+| transistor | 47 | 6 | 87.2% | 66.7% |
+| wood | 49 | 9 | 100.0% | 100.0% |
+
+![Per-category evaluation](assets/category_performance.png)
+
+Cable and metal nut account for 13 of 21 missed defects. Perfect recall on bottle and wood is based on nine defective test images each, not a guarantee of industrial performance.
+
+### Explainability: Grad-CAM
+
+![Grad-CAM example](assets/gradcam_example.png)
+
+Grad-CAM highlights regions contributing positively to the defect score, using the last convolutional layer. The example is a correctly classified defective image; the heatmap does not verify the true defect boundary.
+
+See [metrics.json](results/metrics.json) and the [notebook](notebooks/depi-grad.ipynb). These are saved experimental results, not independently reproduced or production-line validated.
 
 ## Run the application locally
 
@@ -166,12 +211,19 @@ results/                  # Saved classification metrics
 
 ## Train the model
 
-Open `notebooks/depi-grad.ipynb` in Kaggle. Attach/access `ipythonx/mvtec-ad`, enable GPU acceleration, and run the cells in order. Initial download of ImageNet weights may require internet access. The final cell exports the selected model. For a local notebook environment, additional libraries are listed in `requirements-notebook.txt`; Kaggle-specific paths would need adjusting.
+Open `notebooks/depi-grad.ipynb` in Kaggle. Attach/access `ipythonx/mvtec-ad`, enable GPU acceleration, and run the cells in order. Initial download of ImageNet weights may require internet access. The model selection cell assigns the selected checkpoint to `model`. Export it with `model.save("/kaggle/working/inspection_model.keras")` after running that cell, or copy the selected checkpoint to that filename. For a local notebook environment, additional libraries are listed in `requirements-notebook.txt`; Kaggle-specific paths would need adjusting.
+
+## Roadmap
+
+- Improve defect recall and evaluate on independent production-line images.
+- Extend the existing per-category error analysis and compare model architectures.
+- Investigate pixel-level defect localization and real-time camera integration.
+- Validate an industrial pilot with appropriately licensed data.
 
 ## Team
 
 - Ahmed Abdelbaset Abdallah
-- Youssef Moahmed ElSayed
+- Yousef Mohamed Elsayed
 - Ahemd Kamel Mahdi
 - Ahmed Hossam Fadel
 - Saeed Mohamed Saeed

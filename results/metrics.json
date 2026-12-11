@@ -1,36 +1,37 @@
 {
-  "source": "notebooks/depi-grad.ipynb saved outputs, final fine-tuning run",
+  "source": "depi-grad(4).ipynb saved outputs; counts reconstructed from classification report and per-category table",
   "task": "supervised binary image classification",
   "threshold": 0.5,
-  "selected_model": "fine-tuned VGG16",
+  "selected_model": "weighted fine-tuned VGG16",
   "dataset": {
     "images": 2489,
     "good": 1930,
     "defective": 559,
     "train": 1742,
     "validation": 373,
-    "test": 374
+    "test": 374,
+    "seed": 42
   },
   "validation_average_precision": {
     "feature_extraction": 0.7838555981599413,
-    "fine_tuning": 0.8111095569027102
+    "fine_tuning": 0.8111167786699566
   },
-  "test_report_rounded": {
-    "accuracy": 0.909,
+  "test_report": {
+    "accuracy": 0.9090909090909091,
     "good": {
       "precision": 0.93,
-      "recall": 0.955,
-      "f1": 0.943,
+      "recall": 0.9554794520547946,
+      "f1": 0.9425675675675675,
       "support": 292
     },
     "defective": {
-      "precision": 0.824,
-      "recall": 0.744,
-      "f1": 0.782,
+      "precision": 0.8243243243243243,
+      "recall": 0.7439024390243902,
+      "f1": 0.782051282051282,
       "support": 82
     }
   },
-  "confusion_matrix_reconstructed_from_report": {
+  "confusion_matrix": {
     "labels": [
       "Good",
       "Defective"
@@ -45,5 +46,77 @@
         61
       ]
     ]
+  },
+  "per_category": {
+    "bottle": {
+      "test_images": 44,
+      "defective_images": 9,
+      "accuracy": 0.9318181818181818,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571,
+      "support": 9,
+      "missed_defects": 0
+    },
+    "cable": {
+      "test_images": 56,
+      "defective_images": 13,
+      "accuracy": 0.8928571428571429,
+      "precision": 1.0,
+      "recall": 0.5384615384615384,
+      "f1": 0.7,
+      "support": 13,
+      "missed_defects": 6
+    },
+    "leather": {
+      "test_images": 55,
+      "defective_images": 13,
+      "accuracy": 0.9636363636363636,
+      "precision": 1.0,
+      "recall": 0.8461538461538461,
+      "f1": 0.9166666666666666,
+      "support": 13,
+      "missed_defects": 2
+    },
+    "metal_nut": {
+      "test_images": 51,
+      "defective_images": 14,
+      "accuracy": 0.8431372549019608,
+      "precision": 0.875,
+      "recall": 0.5,
+      "f1": 0.6363636363636364,
+      "support": 14,
+      "missed_defects": 7
+    },
+    "screw": {
+      "test_images": 72,
+      "defective_images": 18,
+      "accuracy": 0.875,
+      "precision": 0.7368421052631579,
+      "recall": 0.7777777777777778,
+      "f1": 0.7567567567567568,
+      "support": 18,
+      "missed_defects": 4
+    },
+    "transistor": {
+      "test_images": 47,
+      "defective_images": 6,
+      "accuracy": 0.8723404255319149,
+      "precision": 0.5,
+      "recall": 0.6666666666666666,
+      "f1": 0.5714285714285714,
+      "support": 6,
+      "missed_defects": 2
+    },
+    "wood": {
+      "test_images": 49,
+      "defective_images": 9,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 9,
+      "missed_defects": 0
+    }
   }
 }
