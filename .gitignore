@@ -1,24 +1,31 @@
-# Python and notebook caches
+# Python caches
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+
+# Virtual environments
 .venv/
 venv/
+
+# API keys and secrets
 .env
+.env.*
 .streamlit/secrets.toml
-# Local model and dataset files
+
+# Model files
 *.keras
 *.h5
 *.weights.h5
+
+# Keep the deployed model tracked through Git LFS
+!inspection_model.keras
+
+# Local datasets
 /data/
 /datasets/
 /kaggle/
 *.tar.xz
 *.zip
-.DS_Store
 
-.env
-.env.*
-.streamlit/secrets.toml
-__pycache__/
-.venv/
+# Operating system files
+.DS_Store
