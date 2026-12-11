@@ -230,7 +230,7 @@ Open `notebooks/depi-grad.ipynb` in Kaggle. Attach/access `ipythonx/mvtec-ad`, e
 
 **Mentor:** Mahmoud Talaat  
 **Program:** Digital Egypt Pioneers Initiative (DEPI)  
-**Track:** Data Science and Machine Learning
+**Track:** Microsoft Machine Learning
 
 ## Dataset attribution and usage
 
